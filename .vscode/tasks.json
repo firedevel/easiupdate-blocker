@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
+  "tasks": [
+    {
+      "label": "run",
+      "detail": "Release 编译并启动",
+      "type": "shell",
+      "command": "start \"\" \"${workspaceFolder}\\bin\\Release\\net45\\EasiUpdateBlocker.exe\"",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+      },
+      "dependsOn": "build release",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "build",
+      "detail": "Debug 编译",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "EasiUpdateBlocker.App.csproj", "-c", "Debug", "-v", "m"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build release",
+      "detail": "Release 编译，输出 bin\\Release\\net45",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "EasiUpdateBlocker.App.csproj", "-c", "Release", "-v", "m"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "publish",
+      "detail": "编译并复制单个 exe 到 dist",
+      "type": "shell",
+      "command": "if not exist dist mkdir dist & copy /y bin\\Release\\net45\\EasiUpdateBlocker.exe dist\\",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+      },
+      "dependsOn": "build release",
+      "problemMatcher": []
+    },
+    {
+      "label": "clean",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["clean", "EasiUpdateBlocker.App.csproj", "-c", "Release"],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}
